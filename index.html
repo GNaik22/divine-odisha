@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Odisha - Virtual Pilgrimage Tour</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #8B4513;
+            --secondary: #CD853F;
+            --accent: #FFD700;
+            --dark: #4A2511;
+            --light: #FFF8DC;
+            --orange: #FF6347;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4B5 50%, #FFDAB9 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-info {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1em;
+        }
+
+        .btn-login {
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            font-family: 'Cinzel', serif;
+        }
+
+        .btn-login:hover {
+            background: #FFC700;
+            transform: scale(1.05);
+        }
+
+        .btn-logout {
+            background: var(--orange);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: #FF4500;
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(139,69,19,0.1) 0%, rgba(205,133,63,0.1) 100%);
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .hero-icon {
+            font-size: 5em;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3em;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(139,69,19,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4em;
+            color: var(--dark);
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5em;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '❈';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--accent);
+            font-size: 0.6em;
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .city-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(139,69,19,0.2);
+            border: 3px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .city-card:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+        }
+
+        .city-card:hover:before {
+            top: -25%;
+            left: -25%;
+        }
+
+        .city-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(139,69,19,0.3);
+            border-color: var(--accent);
+        }
+
+        .city-icon {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .city-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .city-desc {
+            font-size: 1.1em;
+            color: var(--dark);
+            position: relative;
+            z-index: 1;
+        }
+
+        .places-section {
+            display: none;
+        }
+
+        .places-section.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .places-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .place-card {
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(139,69,19,0.15);
+        }
+
+        .place-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px rgba(139,69,19,0.25);
+            transform: scale(1.03);
+        }
+
+        .place-type {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .place-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5em;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .place-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .btn-back {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background: var(--dark);
+            transform: scale(1.05);
+        }
+
+        /* Booking Section */
+        .booking-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 25px rgba(139,69,19,0.2);
+            border: 3px solid var(--secondary);
+            animation: fadeInScale 0.5s ease;
+        }
+
+        .booking-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .booking-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .booking-tab {
+            padding: 15px 30px;
+            background: transparent;
+            border: none;
+            font-size: 1.2em;
+            font-family: 'Cinzel', serif;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -3px;
+        }
+
+        .booking-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .booking-content {
+            display: none;
+        }
+
+        .booking-content.active {
+            display: block;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Crimson Text', serif;
+            transition: all 0.3s;
+            background: var(--light);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(139, 69, 19, 0.2);
+        }
+
+        select.form-input {
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-family: 'Cinzel', serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.4);
+        }
+
+        .hotel-list, .cab-list {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .hotel-item, .cab-item {
+            background: var(--light);
+            border: 2px solid var(--secondary);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .hotel-item:hover, .cab-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 5px 15px rgba(139,69,19,0.15);
+        }
+
+        .hotel-info, .cab-info {
+            flex: 1;
+        }
+
+        .hotel-name, .cab-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3em;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .hotel-rating, .cab-rating {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .hotel-amenities, .cab-features {
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        .hotel-price, .cab-price {
+            font-size: 1.3em;
+            color: var(--primary);
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .btn-book {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-book:hover {
+            background: var(--dark);
+            transform: scale(1.05);
+        }
+
+        .login-required-message {
+            background: #FFF3CD;
+            border: 2px solid #FFD700;
+            color: var(--dark);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.1em;
+        }
+
+        .login-required-message button {
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+        }
+
+        .login-required-message button:hover {
+            background: var(--dark);
+            transform: scale(1.05);
+        }
+
+        .success-message {
+            background: #90EE90;
+            color: #006400;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-weight: 600;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+            animation: fadeInScale 0.5s ease;
+        }
+
+        /* Modal for Login/Signup */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(74, 37, 17, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.4s ease;
+            border: 3px solid var(--accent);
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--orange);
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2em;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .modal-type {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .modal-description {
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        .highlight-item {
+            font-size: 0.95em;
+            color: #555;
+            margin: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .highlight-item:before {
+            content: "❈";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Auth Modal Specific */
+        .auth-modal-content {
+            max-width: 450px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-logo {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+        }
+
+        .auth-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8em;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .auth-subtitle {
+            color: var(--secondary);
+            font-style: italic;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--dark);
+        }
+
+        .auth-toggle a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-toggle a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2em;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .nav-brand {
+                font-size: 1.3em;
+            }
+            
+            .booking-tabs {
+                flex-direction: column;
+            }
+            
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+
+            .hotel-item, .cab-item {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>🕉️</span>
+            <span>Divine Odisha</span>
+        </div>
+        <div class="nav-menu">
+            <a class="nav-item" onclick="showSection('cities')">🏛️ Destinations</a>
+            <a class="nav-item" onclick="showSection('booking')">📿 Book Services</a>
+        </div>
+        <div class="nav-right">
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span>🙏 <span id="userName"></span></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+            <button class="btn-login" id="loginBtn" onclick="showLoginModal()">Login / Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-icon">🛕</div>
+        <h1 class="hero-title">Divine Odisha Virtual Pilgrimage</h1>
+        <p class="hero-subtitle">"Discover the Sacred Land of Jagannath"</p>
+    </div>
+
+    <div class="container">
+        <!-- Cities Section -->
+        <div id="citiesSection">
+            <h2 class="section-title">Sacred Destinations</h2>
+            <div class="cities-grid" id="citiesGrid"></div>
+        </div>
+
+        <!-- Places Section -->
+        <div class="places-section" id="placesSection">
+            <h2 class="section-title" id="sectionTitle"></h2>
+            <div class="places-grid" id="placesGrid"></div>
+            <button class="btn-back" onclick="goBack()">← Back to Destinations</button>
+        </div>
+
+        <!-- Booking Section -->
+        <div class="booking-section" id="bookingSection">
+            <h2 class="section-title">Sacred Stay & Travel Services</h2>
+            
+            <div id="bookingLoginRequired" class="login-required-message" style="display: none;">
+                <p>🙏 Please login to book hotels and cab services</p>
+                <button onclick="showLoginModal()">Login / Sign Up</button>
+            </div>
+
+            <div id="bookingForms" style="display: none;">
+                <div class="booking-tabs">
+                    <button class="booking-tab active" onclick="showBookingTab('hotel')">🏨 Hotels</button>
+                    <button class="booking-tab" onclick="showBookingTab('cab')">🚗 Cab Services</button>
+                </div>
+
+                <!-- Hotel Booking -->
+                <div class="booking-content active" id="hotelBooking">
+                    <form class="booking-form" onsubmit="searchHotels(event)">
+                        <div class="form-group">
+                            <label class="form-label">Select City</label>
+                            <select class="form-input" id="hotelCity" required>
+                                <option value="">Choose destination</option>
+                                <option value="bhubaneswar">Bhubaneswar</option>
+                                <option value="puri">Puri</option>
+                                <option value="konark">Konark</option>
+                                <option value="balasore">Balasore</option>
+                                <option value="sambalpur">Sambalpur</option>
+                                <option value="mayurbhanj">Mayurbhanj</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Check-in Date</label>
+                            <input type="date" class="form-input" id="checkin" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Check-out Date</label>
+                            <input type="date" class="form-input" id="checkout" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Guests</label>
+                            <input type="number" class="form-input" id="guests" min="1" value="2" required>
+                        </div>
+                        <div class="form-group-full">
+                            <button type="submit" class="btn-primary">🔍 Search Hotels</button>
+                        </div>
+                    </form>
+                    <div class="hotel-list" id="hotelList"></div>
+                    <div class="success-message" id="hotelSuccess">✅ Hotel booking confirmed! You'll receive confirmation via email.</div>
+                </div>
+
+                <!-- Cab Booking -->
+                <div class="booking-content" id="cabBooking">
+                    <form class="booking-form" onsubmit="searchCabs(event)">
+                        <div class="form-group">
+                            <label class="form-label">From City</label>
+                            <select class="form-input" id="fromCity" required>
+                                <option value="">Choose pickup location</option>
+                                <option value="bhubaneswar">Bhubaneswar</option>
+                                <option value="puri">Puri</option>
+                                <option value="konark">Konark</option>
+                                <option value="balasore">Balasore</option>
+                                <option value="sambalpur">Sambalpur</option>
+                                <option value="mayurbhanj">Mayurbhanj</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">To City</label>
+                            <select class="form-input" id="toCity" required>
+                                <option value="">Choose destination</option>
+                                <option value="bhubaneswar">Bhubaneswar</option>
+                                <option value="puri">Puri</option>
+                                <option value="konark">Konark</option>
+                                <option value="balasore">Balasore</option>
+                                <option value="sambalpur">Sambalpur</option>
+                                <option value="mayurbhanj">Mayurbhanj</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Travel Date</label>
+                            <input type="date" class="form-input" id="travelDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Passengers</label>
+                            <input type="number" class="form-input" id="passengers" min="1" max="7" value="2" required>
+                        </div>
+                        <div class="form-group-full">
+                            <button type="submit" class="btn-primary">🔍 Search Cabs</button>
+                        </div>
+                    </form>
+                    <div class="cab-list" id="cabList"></div>
+                    <div class="success-message" id="cabSuccess">✅ Cab booking confirmed! Driver details will be shared 24 hours before travel.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Place Details Modal -->
+    <div class="modal" id="placeModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('placeModal')">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Login/Signup Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal-content">
+            <span class="close-btn" onclick="closeModal('authModal')">&times;</span>
+            
+            <div class="auth-header">
+                <div class="auth-logo">🕉️</div>
+                <h2 class="auth-title">Divine Odisha</h2>
+                <p class="auth-subtitle">Sacred Temples & Heritage Sites</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary">🙏 Enter Divine Portal</button>
+                <div class="auth-toggle">
+                    New devotee? <a onclick="toggleAuthForm()">Create an account</a>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="signupName" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="signupEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="signupPhone" placeholder="+91 XXXXX XXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="signupPassword" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn-primary">🙏 Begin Sacred Journey</button>
+                <div class="auth-toggle">
+                    Already registered? <a onclick="toggleAuthForm()">Sign in here</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Odisha tourism data
+        const odishaData = {
+            bhubaneswar: {
+                name: "Bhubaneswar",
+                icon: "🏛️",
+                desc: "The Temple City of India",
+                places: [
+                    {
+                        name: "Lingaraj Temple",
+                        type: "Temple",
+                        description: "The Lingaraj Temple is a magnificent 11th-century temple dedicated to Lord Shiva. It stands as a masterpiece of Kalinga architecture with its 180-feet high deul (tower). The temple complex houses over 150 smaller shrines and represents the pinnacle of Odishan temple architecture.",
+                        highlights: ["Built in 11th century by King Jajati Keshari", "Dedicated to Harihara (combined form of Shiva and Vishnu)", "Famous for its architectural grandeur", "Non-Hindus can view from platform"]
+                    },
+                    {
+                        name: "Rajarani Temple",
+                        type: "Temple",
+                        description: "Known as the 'Love Temple', Rajarani is an 11th-century architectural marvel famous for its exquisite sculptures depicting various aspects of love and life. Built from red and gold sandstone (Rajarani stone), it showcases exceptional craftsmanship with sensuous carvings.",
+                        highlights: ["Famous for erotic sculptures", "Built with local Rajarani sandstone", "No presiding deity", "Annual Rajarani Music Festival held here"]
+                    },
+                    {
+                        name: "Mukteswara Temple",
+                        type: "Temple",
+                        description: "Dating back to the 10th century, Mukteswara Temple is often called the 'Gem of Odisha architecture'. It represents a transitional phase in Kalinga temple architecture with its ornate torana (arched gateway) and detailed carvings.",
+                        highlights: ["Built around 950 CE", "Famous for its decorative torana", "Exquisite stone carvings", "Compact but architecturally perfect"]
+                    },
+                    {
+                        name: "Udayagiri and Khandagiri Caves",
+                        type: "Monument",
+                        description: "These ancient rock-cut caves date back to the 2nd century BCE, serving as residential blocks for Jain monks. The caves feature elaborate carvings depicting royal processions, animals, and Jain symbolism, offering insights into early Indian history.",
+                        highlights: ["Built for Jain monks in 2nd century BCE", "33 caves in total", "Rani Gumpha is the largest cave", "Panoramic view of Bhubaneswar"]
+                    },
+                    {
+                        name: "Dhauli Shanti Stupa",
+                        type: "Monument",
+                        description: "This white peace pagoda marks the site of the historic Kalinga War (261 BCE) where Emperor Ashoka embraced Buddhism. The rock edicts of Ashoka are inscribed here, making it one of the most important historical sites in Odisha.",
+                        highlights: ["Site of Kalinga War", "Ashoka's Rock Edicts", "Built by Japan Buddha Sangha", "Symbol of peace and non-violence"]
+                    },
+                    {
+                        name: "Parasurameswara Temple",
+                        type: "Temple",
+                        description: "One of the oldest temples in Bhubaneswar, dating to the 7th century CE, Parasurameswara Temple is dedicated to Lord Shiva. It exemplifies early Kalinga architecture and features beautiful carvings of deities and mythological scenes.",
+                        highlights: ["Built in 650 CE", "Early example of Kalinga architecture", "Rich sculptural decoration", "Active place of worship"]
+                    }
+                ]
+            },
+            puri: {
+                name: "Puri",
+                icon: "🛕",
+                desc: "The Spiritual Capital",
+                places: [
+                    {
+                        name: "Jagannath Temple",
+                        type: "Temple",
+                        description: "One of the four sacred Char Dham pilgrimage sites, the Jagannath Temple is a 12th-century marvel dedicated to Lord Jagannath (Krishna). The temple is famous for its annual Rath Yatra (chariot festival) which attracts millions of devotees from around the world.",
+                        highlights: ["Built by King Anantavarman Chodaganga", "Part of Char Dham pilgrimage", "World-famous Rath Yatra festival", "Unique wooden deities replaced periodically", "Non-Hindus not allowed inside"]
+                    },
+                    {
+                        name: "Gundicha Temple",
+                        type: "Temple",
+                        description: "Known as the Garden House of Lord Jagannath, Gundicha Temple is the destination of the deities during the Rath Yatra. The temple sits in a beautiful garden and represents the birthplace of Lord Krishna in Gokul.",
+                        highlights: ["Destination of Rath Yatra", "Deities stay here for 7 days", "Surrounded by garden", "Important Vaishnava shrine"]
+                    },
+                    {
+                        name: "Puri Beach",
+                        type: "Landmark",
+                        description: "Puri Beach is one of India's most famous beaches, known for its golden sands and spiritual significance. The beach comes alive during sunrise with devotees taking holy dips and is also popular for various water sports and cultural activities.",
+                        highlights: ["Golden sand beach", "Ideal for sunrise viewing", "Annual Beach Festival", "Water sports activities"]
+                    },
+                    {
+                        name: "Narendra Tank",
+                        type: "Landmark",
+                        description: "This sacred pond is considered holy by pilgrims visiting Puri. According to legend, all holy rivers converge here during the Rath Yatra. The tank is surrounded by temples and is an integral part of Puri's religious landscape.",
+                        highlights: ["Sacred water body", "Associated with Rath Yatra rituals", "Surrounded by temples", "Important for religious ceremonies"]
+                    },
+                    {
+                        name: "Lokanath Temple",
+                        type: "Temple",
+                        description: "One of the oldest Shiva temples in Puri, Lokanath Temple is believed to date back to the 11th century. The temple remains submerged underground for most of the year and is only visible during special occasions.",
+                        highlights: ["Ancient Shiva temple", "Unique underground temple", "Visible only on certain days", "Connected to Jagannath Temple rituals"]
+                    }
+                ]
+            },
+            konark: {
+                name: "Konark",
+                icon: "☀️",
+                desc: "Home of the Sun Temple",
+                places: [
+                    {
+                        name: "Konark Sun Temple",
+                        type: "Temple",
+                        description: "A UNESCO World Heritage Site, the Konark Sun Temple is a 13th-century architectural masterpiece shaped like a giant chariot with 24 elaborately carved stone wheels. Built by King Narasimhadeva I, it represents the pinnacle of Kalinga architecture and is dedicated to the Sun God Surya.",
+                        highlights: ["UNESCO World Heritage Site", "Built in 1250 CE", "Designed as Sun God's chariot", "24 ornate wheels with sundial function", "Exquisite erotic sculptures"]
+                    },
+                    {
+                        name: "Konark Beach",
+                        type: "Landmark",
+                        description: "Located just 3 km from the Sun Temple, Konark Beach is known for its pristine beauty and serene atmosphere. The beach offers spectacular views, casuarina groves, and is less crowded compared to other beaches in Odisha.",
+                        highlights: ["Peaceful and less crowded", "Casuarina tree groves", "Ideal for sunset viewing", "Annual Konark Dance Festival venue"]
+                    },
+                    {
+                        name: "Archaeological Museum Konark",
+                        type: "Museum",
+                        description: "This museum houses numerous sculptures and architectural pieces recovered from the Sun Temple and surrounding areas. It provides valuable insights into the temple's original structure and the artistic excellence of medieval Odisha.",
+                        highlights: ["Displays Sun Temple artifacts", "Original sculptures and carvings", "Stone chariot wheel", "Historical information"]
+                    },
+                    {
+                        name: "Ramachandi Temple",
+                        type: "Temple",
+                        description: "Situated at the confluence of the Kusabhadra river and the Bay of Bengal, this temple is dedicated to Goddess Ramachandi. The scenic location and spiritual significance make it a popular pilgrimage site near Konark.",
+                        highlights: ["Located at river-sea confluence", "Dedicated to Goddess Ramachandi", "Beautiful natural setting", "Annual festivals"]
+                    }
+                ]
+            },
+            balasore: {
+                name: "Balasore",
+                icon: "🏖️",
+                desc: "Gateway to Northern Odisha",
+                places: [
+                    {
+                        name: "Chandipur Beach",
+                        type: "Landmark",
+                        description: "Famous for its unique hide-and-seek phenomenon with the sea, Chandipur Beach witnesses water receding up to 5 km during low tide, revealing the seabed. This rare natural phenomenon makes it one of India's most extraordinary beaches.",
+                        highlights: ["Sea recedes 5 km during low tide", "Walk on the seabed", "Red crabs and horseshoe crabs", "Unique natural phenomenon"]
+                    },
+                    {
+                        name: "Panchalingeswar Temple",
+                        type: "Temple",
+                        description: "Nestled in the Nilagiri hills, this ancient Shiva temple features five lingas over which a natural stream flows continuously. The temple is set amidst scenic hills and waterfalls, accessible by climbing 1352 steps.",
+                        highlights: ["Five Shiva lingas under waterfall", "Located in Nilagiri hills", "Natural spring water flow", "1352 steps to reach temple"]
+                    },
+                    {
+                        name: "Khirachora Gopinath Temple",
+                        type: "Temple",
+                        description: "This 13th-century temple is dedicated to Lord Krishna and is famous for the legend where Lord Gopinath came alive to eat kheer (rice pudding). The temple showcases beautiful Kalinga architecture and remains an important Vaishnava shrine.",
+                        highlights: ["Famous for Gopinath's kheer miracle", "13th-century architecture", "Important Krishna temple", "Annual Rath Yatra"]
+                    },
+                    {
+                        name: "Bichitrapur Mangrove Sanctuary",
+                        type: "Landmark",
+                        description: "One of Odisha's important mangrove ecosystems, this sanctuary is home to diverse flora and fauna. The mangrove forests play a crucial role in protecting the coastline and supporting marine biodiversity.",
+                        highlights: ["Rich mangrove ecosystem", "Bird watching destination", "Boat rides available", "Ecological importance"]
+                    }
+                ]
+            },
+            sambalpur: {
+                name: "Sambalpur",
+                icon: "🌊",
+                desc: "Land of Handicrafts",
+                places: [
+                    {
+                        name: "Samaleswari Temple",
+                        type: "Temple",
+                        description: "The presiding deity of Sambalpur, Maa Samaleswari is worshipped as the embodiment of Shakti. This 16th-century temple is one of the major Shakti Peethas in Odisha and holds immense religious significance for the people of western Odisha.",
+                        highlights: ["16th-century Shakti temple", "Presiding deity of Sambalpur", "Important pilgrimage site", "Famous for Nuakhai festival"]
+                    },
+                    {
+                        name: "Hirakud Dam",
+                        type: "Monument",
+                        description: "One of the world's longest earthen dams, Hirakud Dam stretches 25.8 km across the Mahanadi River. Built in 1957, it's an engineering marvel that creates a vast reservoir and offers breathtaking views from its observation towers.",
+                        highlights: ["World's longest earthen dam", "Built in 1957", "Gandhinagar and Jawahar Towers", "Largest artificial lake in Asia", "Spectacular sunset views"]
+                    },
+                    {
+                        name: "Leaning Temple of Huma",
+                        type: "Temple",
+                        description: "This unique 17th-century Shiva temple leans to one side at an angle, similar to the Leaning Tower of Pisa. Located on the banks of the Mahanadi, the reason for its tilt remains a mystery, adding to its intrigue.",
+                        highlights: ["Temple leans at an angle", "Built in 17th century", "On banks of Mahanadi", "Unique architectural mystery"]
+                    },
+                    {
+                        name: "Ushakothi Wildlife Sanctuary",
+                        type: "Landmark",
+                        description: "This sanctuary is known for its scenic beauty with dense forests, wildlife, and ancient rock formations. It's home to various species including leopards, elephants, and numerous bird species.",
+                        highlights: ["Rich wildlife diversity", "Leopards and elephants", "Ancient rock formations", "Trekking opportunities"]
+                    },
+                    {
+                        name: "Patneswari Temple",
+                        type: "Temple",
+                        description: "An ancient temple dedicated to Goddess Patneswari, located on a hilltop offering panoramic views of Sambalpur. The temple is an important religious site and witnesses large gatherings during festivals.",
+                        highlights: ["Hilltop temple", "Panoramic city views", "Ancient shrine", "Important local pilgrimage"]
+                    }
+                ]
+            },
+            mayurbhanj: {
+                name: "Mayurbhanj",
+                icon: "🦚",
+                desc: "Nature's Paradise",
+                places: [
+                    {
+                        name: "Simlipal National Park",
+                        type: "Landmark",
+                        description: "A UNESCO Biosphere Reserve, Simlipal is one of India's most important tiger reserves. Spread over 2750 sq km, it features lush forests, stunning waterfalls like Barehipani and Joranda, and diverse wildlife including the rare melanistic tigers.",
+                        highlights: ["UNESCO Biosphere Reserve", "Tiger Reserve with melanistic tigers", "Barehipani & Joranda waterfalls", "867 species of fauna", "Tribal communities"]
+                    },
+                    {
+                        name: "Barehipani Waterfall",
+                        type: "Landmark",
+                        description: "India's second-highest waterfall, Barehipani plunges from a height of 399 meters within Simlipal National Park. The two-tiered waterfall creates a spectacular sight, especially during the monsoon season when it's in full flow.",
+                        highlights: ["399 meters high", "Second-highest in India", "Two-tiered cascade", "Located in Simlipal", "Best during monsoon"]
+                    },
+                    {
+                        name: "Khiching Temple",
+                        type: "Temple",
+                        description: "An ancient temple complex dating back to the 10th century, Khiching was once the capital of the Bhanja dynasty. The site features several temples with exquisite sculptures and a museum housing artifacts from the Bhanja period.",
+                        highlights: ["10th-century temple complex", "Former Bhanja dynasty capital", "Archaeological museum", "Beautiful Kalinga architecture"]
+                    },
+                    {
+                        name: "Devkund Waterfall",
+                        type: "Landmark",
+                        description: "A mystical waterfall in Simlipal where water falls from approximately 60 meters into a pool considered sacred. The surrounding dense forest and the ethereal beauty of the cascade make it a popular trekking destination.",
+                        highlights: ["Sacred waterfall", "60 meters high", "Inside Simlipal", "Trekking destination"]
+                    },
+                    {
+                        name: "Haripur Garh Fort",
+                        type: "Monument",
+                        description: "The ruins of this ancient fort speak of Mayurbhanj's royal heritage. Built by the Bhanja kings, the fort offers insights into medieval military architecture and provides panoramic views of the surrounding landscape.",
+                        highlights: ["Ancient fort ruins", "Bhanja dynasty heritage", "Medieval architecture", "Historical significance"]
+                    },
+                    {
+                        name: "Belgadia Palace",
+                        type: "Monument",
+                        description: "The former residence of the Maharajas of Mayurbhanj, this elegant palace showcases colonial and traditional Odishan architecture. Now converted into a heritage hotel, it offers a glimpse into royal lifestyle.",
+                        highlights: ["Former royal residence", "Now heritage hotel", "Colonial architecture", "Royal artifacts and memorabilia"]
+                    }
+                ]
+            }
+        };
+
+        // Hotel data
+        const hotelsData = {
+            bhubaneswar: [
+                { name: "Mayfair Lagoon", rating: "⭐⭐⭐⭐⭐", price: "₹5,500", amenities: "Pool, Spa, Restaurant, WiFi" },
+                { name: "The Crown Hotel", rating: "⭐⭐⭐⭐", price: "₹3,200", amenities: "Restaurant, WiFi, Parking" },
+                { name: "Hotel Presidency", rating: "⭐⭐⭐", price: "₹1,800", amenities: "AC, WiFi, Restaurant" }
+            ],
+            puri: [
+                { name: "Mayfair Heritage", rating: "⭐⭐⭐⭐⭐", price: "₹6,000", amenities: "Beach view, Pool, Spa, Restaurant" },
+                { name: "Toshali Sands", rating: "⭐⭐⭐⭐", price: "₹4,500", amenities: "Beach front, Pool, Restaurant" },
+                { name: "Hotel Sonar Bangla", rating: "⭐⭐⭐", price: "₹2,000", amenities: "Near temple, AC, WiFi" }
+            ],
+            konark: [
+                { name: "Lotus Resort", rating: "⭐⭐⭐⭐", price: "₹3,800", amenities: "Garden view, Pool, Restaurant" },
+                { name: "Sun Temple Hotel", rating: "⭐⭐⭐", price: "₹2,200", amenities: "Near Sun Temple, AC, WiFi" }
+            ],
+            balasore: [
+                { name: "Hotel Presidency", rating: "⭐⭐⭐⭐", price: "₹2,800", amenities: "Restaurant, WiFi, Parking" },
+                { name: "Chandipur Beach Resort", rating: "⭐⭐⭐", price: "₹2,000", amenities: "Beach view, Restaurant" }
+            ],
+            sambalpur: [
+                { name: "Hotel Sheela Towers", rating: "⭐⭐⭐⭐", price: "₹3,000", amenities: "Restaurant, WiFi, Spa" },
+                { name: "Hirakud Inn", rating: "⭐⭐⭐", price: "₹1,800", amenities: "Dam view, Restaurant, AC" }
+            ],
+            mayurbhanj: [
+                { name: "Simlipal Nature Camps", rating: "⭐⭐⭐⭐", price: "₹4,200", amenities: "Nature view, Wildlife tours, Restaurant" },
+                { name: "Forest Guest House", rating: "⭐⭐⭐", price: "₹1,500", amenities: "Basic amenities, Nature" }
+            ]
+        };
+
+        // Cab data
+        const cabsData = [
+            { name: "Sedan (AC)", capacity: "4 passengers", price: "₹12/km", features: "Comfortable, AC, Professional driver" },
+            { name: "SUV (AC)", capacity: "6-7 passengers", price: "₹16/km", features: "Spacious, AC, Luggage space" },
+            { name: "Tempo Traveller", capacity: "12 passengers", price: "₹25/km", features: "Group travel, AC, Comfortable seats" }
+        ];
+
+        // User session
+        let currentUser = null;
+        let currentCity = null;
+
+        // Initialize
+        function init() {
+            loadCities();
+            setMinDate();
+        }
+
+        // Show login modal
+        function showLoginModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        // Toggle between login and signup
+        function toggleAuthForm() {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+            }
+        }
+
+        // Handle login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email && password) {
+                currentUser = { name: email.split('@')[0], email: email };
+                login();
+            }
+        });
+
+        // Handle signup
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            if (name && email && phone && password) {
+                currentUser = { name: name, email: email, phone: phone };
+                login();
+            }
+        });
+
+        // Login function
+        function login() {
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('loginBtn').style.display = 'none';
+            closeModal('authModal');
+            
+            // Update booking section
+            updateBookingSection();
+            
+            // Reset forms
+            document.getElementById('loginForm').reset();
+            document.getElementById('signupForm').reset();
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('signupForm').style.display = 'none';
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            document.getElementById('userInfo').style.display = 'none';
+            document.getElementById('loginBtn').style.display = 'block';
+            updateBookingSection();
+            showSection('cities');
+        }
+
+        // Update booking section based on login status
+        function updateBookingSection() {
+            if (currentUser) {
+                document.getElementById('bookingLoginRequired').style.display = 'none';
+                document.getElementById('bookingForms').style.display = 'block';
+            } else {
+                document.getElementById('bookingLoginRequired').style.display = 'block';
+                document.getElementById('bookingForms').style.display = 'none';
+            }
+        }
+
+        // Set minimum date for date inputs
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkin').min = today;
+            document.getElementById('checkout').min = today;
+            document.getElementById('travelDate').min = today;
+        }
+
+        // Show section
+        function showSection(section) {
+            document.getElementById('citiesSection').style.display = 'none';
+            document.getElementById('placesSection').classList.remove('active');
+            document.getElementById('bookingSection').classList.remove('active');
+            
+            if (section === 'cities') {
+                document.getElementById('citiesSection').style.display = 'block';
+            } else if (section === 'booking') {
+                document.getElementById('bookingSection').classList.add('active');
+                updateBookingSection();
+            }
+        }
+
+        // Load cities
+        function loadCities() {
+            const citiesGrid = document.getElementById('citiesGrid');
+            citiesGrid.innerHTML = '';
+            
+            Object.keys(odishaData).forEach(key => {
+                const city = odishaData[key];
+                const cityCard = document.createElement('div');
+                cityCard.className = 'city-card';
+                cityCard.innerHTML = `
+                    <div class="city-icon">${city.icon}</div>
+                    <div class="city-name">${city.name}</div>
+                    <div class="city-desc">${city.desc}</div>
+                `;
+                cityCard.onclick = () => showPlaces(key);
+                citiesGrid.appendChild(cityCard);
+            });
+        }
+
+        // Show places
+        function showPlaces(cityKey) {
+            currentCity = cityKey;
+            const city = odishaData[cityKey];
+            
+            document.getElementById('sectionTitle').textContent = `Explore ${city.name}`;
+            document.getElementById('citiesSection').style.display = 'none';
+            document.getElementById('placesSection').classList.add('active');
+            
+            const placesGrid = document.getElementById('placesGrid');
+            placesGrid.innerHTML = '';
+            
+            city.places.forEach((place, index) => {
+                const placeCard = document.createElement('div');
+                placeCard.className = 'place-card';
+                placeCard.innerHTML = `
+                    <div class="place-type">${place.type}</div>
+                    <div class="place-name">${place.name}</div>
+                    <div class="place-desc">${place.description.substring(0, 120)}...</div>
+                `;
+                placeCard.onclick = () => showPlaceDetails(cityKey, index);
+                placesGrid.appendChild(placeCard);
+            });
+        }
+
+        // Show place details
+        function showPlaceDetails(cityKey, placeIndex) {
+            const place = odishaData[cityKey].places[placeIndex];
+            const modalBody = document.getElementById('modalBody');
+            
+            let highlightsHtml = place.highlights.map(h => 
+                `<div class="highlight-item">${h}</div>`
+            ).join('');
+            
+            modalBody.innerHTML = `
+                <h2 class="modal-title">${place.name}</h2>
+                <span class="modal-type">${place.type}</span>
+                <p class="modal-description">${place.description}</p>
+                <div class="place-highlights">
+                    <h3 style="color: var(--primary); margin-bottom: 10px;">Sacred Highlights:</h3>
+                    ${highlightsHtml}
+                </div>
+            `;
+            
+            document.getElementById('placeModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Go back
+        function goBack() {
+            document.getElementById('citiesSection').style.display = 'block';
+            document.getElementById('placesSection').classList.remove('active');
+            currentCity = null;
+        }
+
+        // Show booking tab
+        function showBookingTab(tab) {
+            const tabs = document.querySelectorAll('.booking-tab');
+            const contents = document.querySelectorAll('.booking-content');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + 'Booking').classList.add('active');
+            
+            // Hide success messages
+            document.getElementById('hotelSuccess').classList.remove('active');
+            document.getElementById('cabSuccess').classList.remove('active');
+        }
+
+        // Search hotels
+        function searchHotels(e) {
+            e.preventDefault();
+            const city = document.getElementById('hotelCity').value;
+            const hotelList = document.getElementById('hotelList');
+            
+            if (city && hotelsData[city]) {
+                hotelList.innerHTML = '';
+                hotelsData[city].forEach(hotel => {
+                    const hotelItem = document.createElement('div');
+                    hotelItem.className = 'hotel-item';
+                    hotelItem.innerHTML = `
+                        <div class="hotel-info">
+                            <div class="hotel-name">${hotel.name}</div>
+                            <div class="hotel-rating">${hotel.rating}</div>
+                            <div class="hotel-amenities">🏨 ${hotel.amenities}</div>
+                            <div class="hotel-price">${hotel.price}/night</div>
+                        </div>
+                        <button class="btn-book" onclick="bookHotel('${hotel.name}')">Book Now</button>
+                    `;
+                    hotelList.appendChild(hotelItem);
+                });
+            }
+        }
+
+        // Book hotel
+        function bookHotel(hotelName) {
+            document.getElementById('hotelSuccess').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('hotelSuccess').classList.remove('active');
+            }, 5000);
+        }
+
+        // Search cabs
+        function searchCabs(e) {
+            e.preventDefault();
+            const cabList = document.getElementById('cabList');
+            
+            cabList.innerHTML = '';
+            cabsData.forEach(cab => {
+                const cabItem = document.createElement('div');
+                cabItem.className = 'cab-item';
+                cabItem.innerHTML = `
+                    <div class="cab-info">
+                        <div class="cab-name">${cab.name}</div>
+                        <div class="cab-rating">👥 ${cab.capacity}</div>
+                        <div class="cab-features">🚗 ${cab.features}</div>
+                        <div class="cab-price">${cab.price}</div>
+                    </div>
+                    <button class="btn-book" onclick="bookCab('${cab.name}')">Book Now</button>
+                `;
+                cabList.appendChild(cabItem);
+            });
+        }
+
+        // Book cab
+        function bookCab(cabName) {
+            document.getElementById('cabSuccess').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('cabSuccess').classList.remove('active');
+            }, 5000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Initialize on page load
+        init();
+    </script>
+</body>
+</html>
